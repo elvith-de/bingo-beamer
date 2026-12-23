@@ -10,13 +10,16 @@ import RulesBar from './components/RulesBar'
 import RuleEditor from './components/RuleEditor'
 
 type Theme = 'dark' | 'light'
+type MobileView = 'draw' | 'board'
 
 export default function App() {
   const [theme, setTheme] = useState<Theme>('dark')
   const [showBingo, setShowBingo] = useState(false)
   const [showHistory, setShowHistory] = useState(false)
   const [showRules, setShowRules] = useState(false)
+  const [mobileView, setMobileView] = useState<MobileView>('draw')
   const bingoCount = useBingoStore((s) => s.bingoCount)
+  const drawnCount = useBingoStore((s) => s.drawn.length)
   const lastSeenBingoCount = useRef(bingoCount)
 
   useEffect(() => {
@@ -45,22 +48,47 @@ export default function App() {
     <div className="app">
       <header className="app-header">
         <h1>Bingo Beamer</h1>
+        <BingoCounter />
         <div className="header-actions">
-          <BingoCounter />
-          <button className="btn" onClick={() => setShowRules(true)}>
-            Regeln
-          </button>
-          <button className="btn" onClick={() => setShowHistory(true)}>
-            Verlauf
-          </button>
-          <button className="btn" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
-            {theme === 'dark' ? 'Helles Theme' : 'Dunkles Theme'}
-          </button>
+          <div className="secondary-actions">
+            <button className="btn" onClick={() => setShowRules(true)}>
+              Regeln
+            </button>
+            <button className="btn" onClick={() => setShowHistory(true)}>
+              Verlauf
+            </button>
+            <button
+              className="btn"
+              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+              aria-label={theme === 'dark' ? 'Helles Theme aktivieren' : 'Dunkles Theme aktivieren'}
+            >
+              <span className="label-full">{theme === 'dark' ? 'Helles Theme' : 'Dunkles Theme'}</span>
+              <span className="label-compact">Theme</span>
+            </button>
+          </div>
           <Controls />
         </div>
       </header>
       <RulesBar />
-      <main className="app-main">
+      <nav className="mobile-view-switch" aria-label="Ansicht wählen">
+        <button
+          type="button"
+          className={mobileView === 'draw' ? 'active' : ''}
+          aria-pressed={mobileView === 'draw'}
+          onClick={() => setMobileView('draw')}
+        >
+          Ziehung
+        </button>
+        <button
+          type="button"
+          className={mobileView === 'board' ? 'active' : ''}
+          aria-pressed={mobileView === 'board'}
+          onClick={() => setMobileView('board')}
+        >
+          Gezogene Zahlen <span className="mobile-view-count">{drawnCount}</span>
+        </button>
+      </nav>
+      <main className="app-main" data-mobile-view={mobileView}>
         <CurrentNumber />
         <NumberBoard />
       </main>
