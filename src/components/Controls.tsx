@@ -48,16 +48,26 @@ export default function Controls() {
   return (
     <div className="controls">
       <button className="btn btn-primary" onClick={draw} disabled={allDrawn}>
-        {allDrawn ? 'Alle Zahlen gezogen' : 'Nächste Zahl (Leertaste)'}
+        <span className="label-full">{allDrawn ? 'Alle Zahlen gezogen' : 'Nächste Zahl (Leertaste)'}</span>
+        <span className="label-compact">{allDrawn ? 'Alle gezogen' : 'Zahl ziehen'}</span>
       </button>
       <button className="btn btn-bingo" onClick={bingo}>
-        Bingo! (B)
+        <span className="label-full">Bingo! (B)</span>
+        <span className="label-compact">Bingo!</span>
       </button>
-      <button className="btn" onClick={undoBingo} disabled={bingoCount === 0} title="Letztes Bingo zurücknehmen">
-        Bingo rückgängig (U)
+      <button
+        className="btn"
+        onClick={undoBingo}
+        disabled={bingoCount === 0}
+        title="Letztes Bingo zurücknehmen"
+        aria-label="Letztes Bingo zurücknehmen"
+      >
+        <span className="label-full">Bingo rückgängig (U)</span>
+        <span className="label-compact">Zurück</span>
       </button>
-      <button className="btn" onClick={toggleFullscreen}>
-        Vollbild (F)
+      <button className="btn" onClick={toggleFullscreen} aria-label="Vollbild umschalten">
+        <span className="label-full">Vollbild (F)</span>
+        <span className="label-compact">Vollbild</span>
       </button>
       <button className="btn btn-danger" onClick={handleNewRound}>
         Neue Runde

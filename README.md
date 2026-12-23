@@ -9,7 +9,8 @@ Die App ist bewusst **kein** komplettes Mehrspieler-Bingo mit Spielerkarten – 
 - Zahlen ziehen aus dem Bereich **1–75**, Anzeige mit Bingo-Buchstaben (B, I, N, G, O), z. B. „B-12", „I-23", „N-38", „G-52", „O-68"
 - Große, beamer-optimierte Anzeige der zuletzt gezogenen Zahl
 - Historie aller gezogenen Zahlen der aktuellen Runde (neben/unter der aktuellen Zahl)
-- Ziehen per Klick oder Tastatur (Leertaste)
+- Ziehen per Klick oder Tippen auf die große Zahlenfläche, per Button oder Tastatur (Leertaste)
+- Responsive Mobilansicht mit Umschalter zwischen Ziehung und scrollbarer Zahlentabelle
 - Vollbildmodus
 - Persistenz in `localStorage` (gezogene Zahlen überleben einen Reload)
 - Laufender Bingo-Zähler in der Kopfzeile (mehrere Bingos pro Runde zählbar)
